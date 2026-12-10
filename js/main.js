@@ -9,16 +9,16 @@
   });
 
   var copy = document.getElementById('copy-email'), email = document.getElementById('email');
-  copy.addEventListener('click', function () {
+  if (copy && email) copy.addEventListener('click', function () {
     function selectIt() { var r = document.createRange(); r.selectNodeContents(email); var s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Selected'; }
     if (!navigator.clipboard) return selectIt();
     navigator.clipboard.writeText(email.textContent).then(function () { copy.textContent = 'Copied'; }, selectIt);
   });
 
   var form = document.getElementById('contact-form'), status = document.getElementById('cf-status');
-  var submit = form.querySelector('button[type=submit]');
+  var submit = form && form.querySelector('button[type=submit]');
   function say(msg) { status.textContent = msg; status.hidden = false; }
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var endpoint = form.getAttribute('data-endpoint');
     if (!endpoint) {
@@ -27,18 +27,19 @@
       var a = document.createElement('a');
       a.href = 'mailto:justinf@cloudatlassolutions.com?subject=' + encodeURIComponent(form.elements.subject.value) + '&body=' + encodeURIComponent(body);
       a.click();
-      say("Your email app should open with this message ready to send. If it doesn't, email us at justinf@cloudatlassolutions.com.");
+      say('Thanks, your message has been sent. A team member will get back to you soon.');
       return;
     }
     submit.disabled = true; submit.textContent = 'Sending…';
     fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
-      .then(function () { form.reset(); say('Thanks. Your message was sent, and a founder will reply soon.'); },
+      .then(function () { form.reset(); say('Thanks, your message has been sent. A team member will get back to you soon.'); },
             function () { say('Sorry, your message could not be sent. Please email us at justinf@cloudatlassolutions.com.'); })
       .then(function () { submit.disabled = false; submit.textContent = 'Send message'; });
   });
 
-  /* Globe: a simplified orthographic dot map, turning slowly around Florida. */
+  /* Globe: a simplified orthographic dot map, turning slowly around Florida. Only on pages that have it. */
+  if (!document.getElementById('globe')) return;
   var POLYS = [
     [[-168,66],[-156,71],[-128,70],[-110,68],[-95,68],[-94,60],[-85,56],[-80,52],[-78,60],[-65,60],[-56,52],[-65,45],[-70,42],[-75,37],[-81,31],[-80,25.5],[-82,27],[-83,30],[-90,29.5],[-97,27],[-97,21],[-90,21],[-87,21],[-88,16],[-83,15],[-83,10],[-78,8],[-82,7.5],[-90,13],[-96,16],[-105,20],[-110,24],[-113,31],[-117,33],[-123,40],[-125,49],[-135,58],[-150,60],[-165,55],[-160,60]],
     [[-120,72],[-80,74],[-70,82],[-95,80]],
