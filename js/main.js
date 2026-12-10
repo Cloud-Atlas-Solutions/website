@@ -25,7 +25,7 @@
       /* No form service configured: open the visitor's email app instead. */
       var body = form.elements.message.value + '\n\n' + form.elements.name.value + '\n' + form.elements.email.value;
       var a = document.createElement('a');
-      a.href = 'mailto:justinf@cloudatlassolutions.com?subject=' + encodeURIComponent(form.elements.subject.value) + '&body=' + encodeURIComponent(body);
+      a.href = 'mailto:contact@cloudatlassolutions.com?subject=' + encodeURIComponent(form.elements.subject.value) + '&body=' + encodeURIComponent(body);
       a.click();
       say('Thanks, your message has been sent. A team member will get back to you soon.');
       return;
@@ -34,7 +34,7 @@
     fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () { form.reset(); say('Thanks, your message has been sent. A team member will get back to you soon.'); },
-            function () { say('Sorry, your message could not be sent. Please email us at justinf@cloudatlassolutions.com.'); })
+            function () { say('Sorry, your message could not be sent. Please email us at contact@cloudatlassolutions.com.'); })
       .then(function () { submit.disabled = false; submit.textContent = 'Send message'; });
   });
 
