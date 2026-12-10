@@ -15,14 +15,27 @@
     navigator.clipboard.writeText(email.textContent).then(function () { copy.textContent = 'Copied'; }, selectIt);
   });
 
-  var form = document.getElementById('contact-form');
+  var form = document.getElementById('contact-form'), status = document.getElementById('cf-status');
+  var submit = form.querySelector('button[type=submit]');
+  function say(msg) { status.textContent = msg; status.hidden = false; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var body = form.elements.message.value + '\n\n' + form.elements.name.value + '\n' + form.elements.email.value;
-    var a = document.createElement('a');
-    a.href = 'mailto:justinf@cloudatlassolutions.com?subject=' + encodeURIComponent(form.elements.subject.value) + '&body=' + encodeURIComponent(body);
-    a.click();
-    document.getElementById('cf-status').hidden = false;
+    var endpoint = form.getAttribute('data-endpoint');
+    if (!endpoint) {
+      /* No form service configured: open the visitor's email app instead. */
+      var body = form.elements.message.value + '\n\n' + form.elements.name.value + '\n' + form.elements.email.value;
+      var a = document.createElement('a');
+      a.href = 'mailto:justinf@cloudatlassolutions.com?subject=' + encodeURIComponent(form.elements.subject.value) + '&body=' + encodeURIComponent(body);
+      a.click();
+      say("Your email app should open with this message ready to send. If it doesn't, email us at justinf@cloudatlassolutions.com.");
+      return;
+    }
+    submit.disabled = true; submit.textContent = 'Sending…';
+    fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      .then(function () { form.reset(); say('Thanks. Your message was sent, and a founder will reply soon.'); },
+            function () { say('Sorry, your message could not be sent. Please email us at justinf@cloudatlassolutions.com.'); })
+      .then(function () { submit.disabled = false; submit.textContent = 'Send message'; });
   });
 
   /* Globe: a simplified orthographic dot map, turning slowly around Florida. */

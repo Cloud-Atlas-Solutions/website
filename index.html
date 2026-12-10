@@ -8,6 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/main.js" defer></script>
 </head>
@@ -22,11 +25,7 @@
 <header class="band site">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Cloud Atlas Solutions, home">
-      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="18" stroke="#071d3a" stroke-width="2.4"/>
-        <ellipse cx="20" cy="20" rx="8" ry="18" stroke="#0b5cab" stroke-width="2"/>
-        <path d="M3.5 13.5h33M3.5 26.5h33" stroke="#0b5cab" stroke-width="2"/>
-      </svg>
+      <img src="assets/logo-mark.png" alt="" width="188" height="268">
       <span>Cloud Atlas<small>Solutions</small></span>
     </a>
     <button class="menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -79,7 +78,7 @@
         <div class="about-body">
           <p class="lede">Cloud Atlas Solutions is a Florida software, cloud and AI company that began operating in June 2025.</p>
           <p>Government organizations depend on systems that are often hard to change, hard to maintain and slow to improve. We help them build new tools and update the ones they already have, with engineering that is clear, documented and practical to run.</p>
-          <p>We keep our team small. You speak directly with the founders, and the people who scope your project are the people who build it.</p>
+          <p>Our senior engineers stay with your project from start to finish. Leadership is directly involved in every engagement, and the people who scope your work are the people who deliver it.</p>
         </div>
       </div>
       <div class="pillars">
@@ -216,6 +215,7 @@
         </div>
         <div class="field"><label for="cf-subject">Subject</label><input id="cf-subject" name="subject" type="text" placeholder="Teaming opportunity, requirement or question" required></div>
         <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" placeholder="A few details about what you need" required></textarea></div>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button class="btn" type="submit">Send message</button>
         <p class="cf-status" id="cf-status" role="status" hidden>Your email app should open with this message ready to send. If it doesn't, email us at justinf@cloudatlassolutions.com.</p>
       </form>
@@ -224,6 +224,7 @@
 </main>
 
 <footer class="band">
+  <div class="foot-logo"><img src="assets/logo.jpg" alt="Cloud Atlas Solutions" width="1024" height="1024" loading="lazy"></div>
   <div class="wrap">
     <span>© 2026 Cloud Atlas Solutions</span>
     <span>Software Engineering · Cloud Engineering · Artificial Intelligence</span>
