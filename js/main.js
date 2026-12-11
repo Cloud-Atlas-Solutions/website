@@ -20,18 +20,13 @@
   function say(msg) { status.textContent = msg; status.hidden = false; }
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var endpoint = form.getAttribute('data-endpoint');
-    if (!endpoint) {
-      /* No form service configured: open the visitor's email app instead. */
-      var body = form.elements.message.value + '\n\n' + form.elements.name.value + '\n' + form.elements.email.value;
-      var a = document.createElement('a');
-      a.href = 'mailto:justinf@cloudatlassolutions.com?subject=' + encodeURIComponent(form.elements.subject.value) + '&body=' + encodeURIComponent(body);
-      a.click();
-      say('Thanks, your message has been sent. A team member will get back to you soon.');
-      return;
-    }
+    /* Netlify Forms: post the fields URL-encoded to the site root. */
     submit.disabled = true; submit.textContent = 'Sending…';
-    fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    })
       .then(function (r) { if (!r.ok) throw new Error(r.status); })
       .then(function () { form.reset(); say('Thanks, your message has been sent. A team member will get back to you soon.'); },
             function () { say('Sorry, your message could not be sent. Please email us at justinf@cloudatlassolutions.com.'); })
