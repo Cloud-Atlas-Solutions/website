@@ -1,19 +1,14 @@
 (function () {
-  var toggle = document.getElementById('menu-toggle'), nav = document.getElementById('main-nav');
-  if (toggle && nav) {
-    function setMenu(open) {
-      nav.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-    }
-    toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setMenu(false);
-    });
-    toggle.parentElement.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('open') && toggle.offsetWidth) {
-        setMenu(false);
-        toggle.focus();
+  var menu = document.getElementById('site-menu');
+  if (menu) {
+    menu.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
       }
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.open && (!menu.contains(e.target) || e.target.closest('a'))) menu.open = false;
     });
   }
 
@@ -74,12 +69,18 @@
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function size() {
-    var d = Math.min(window.devicePixelRatio || 1, 2), w = canvas.clientWidth || 680;
-    canvas.width = canvas.height = Math.round(w * d);
-    return w * d;
+    var ratio = Math.min(window.devicePixelRatio || 1, 2);
+    var pixels = Math.max(1, Math.round(canvas.getBoundingClientRect().width * ratio));
+    if (canvas.width !== pixels || canvas.height !== pixels) canvas.width = canvas.height = pixels;
+    return pixels;
   }
   var S = size();
-  addEventListener('resize', function () { S = size(); if (still) draw(0); });
+  function resize() {
+    S = size();
+    if (still) draw(0);
+  }
+  addEventListener('resize', resize);
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
 
   function draw(t) {
     var c = S / 2, R = S * 0.46, lon0 = (-70 + Math.sin(t / 9000) * 22) * rad, lat0 = 18 * rad;
@@ -130,4 +131,3 @@
   function loop(t) { if (t - last > 33) { draw(t); last = t; } requestAnimationFrame(loop); }
   draw(0); requestAnimationFrame(loop);
 })();
- 
