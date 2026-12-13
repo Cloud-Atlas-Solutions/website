@@ -5,8 +5,7 @@ body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;ba
 img{max-width:100%}
 [hidden]:not([hidden=until-found i]){display:none!important}
 
-/* Site styles */
-/* Layout: an aerospace-and-defense corporate site. Full-bleed navy and white bands, big plain headlines, a live globe as the hero image. */
+/* Design controls: shared colors, typography, and spacing for both pages. */
 :root {
   color-scheme: dark;
   --navy: #0a0a0a;
@@ -25,8 +24,11 @@ img{max-width:100%}
   --heading: #ffffff;
   --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
-  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --content-width: 1200px;
+  --section-padding: clamp(56px, 8vw, 104px);
+  --gutter: 16px;
+  --gutter-l: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --gutter-r: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -41,8 +43,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 section[id] { scroll-margin-top: 84px; }
 
 .band { padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
-.wrap { max-width: 1200px; margin-inline: auto; }
-.pad { padding-block: clamp(56px, 8vw, 104px); }
+.wrap { max-width: var(--content-width); margin-inline: auto; }
+.pad { padding-block: var(--section-padding); }
 .eyebrow { font: 600 0.875rem/1.3 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
 .lede { font-size: 1.3125rem; line-height: 1.5; max-width: 62ch; }
 .navy { background: var(--navy); border-block: 1px solid var(--line); color: var(--white); }
@@ -50,8 +52,6 @@ section[id] { scroll-margin-top: 84px; }
 .mist { background: var(--mist); }
 
 /* Header */
-.utility { background: var(--navy); color: var(--on-navy-muted); font-size: 0.9375rem; }
-.utility .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-block: 7px; }
 header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
 header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--heading); text-decoration: none; font: 700 1.1875rem/1.05 var(--display); letter-spacing: -0.005em; }
@@ -61,7 +61,7 @@ nav.main { display: flex; align-items: center; gap: 28px; }
 nav.main a { color: var(--heading); text-decoration: none; font: 600 1rem/1 var(--display); padding-block: 10px; border-bottom: 3px solid transparent; }
 nav.main a:hover { border-bottom-color: var(--blue); }
 nav.main a.cta { background: var(--blue); color: #000; padding: 12px 18px; border: 0; }
-nav.main a.cta:hover { background: var(--navy-2); }
+nav.main a.cta:hover { background: var(--sky); }
 .menu { display: none; background: none; border: 1px solid var(--line); color: var(--heading); font: 600 1rem/1 var(--display); padding: 11px 14px; cursor: pointer; }
 
 /* Hero */
@@ -119,8 +119,11 @@ nav.main a.cta:hover { background: var(--navy-2); }
 /* Team */
 .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
 .person { background: var(--panel); display: grid; grid-template-rows: auto 1fr; min-width: 0; }
-.plate { background: #000; color: var(--white); padding: 28px; display: flex; align-items: center; gap: 20px; }
-.mono { flex: none; width: 76px; height: 76px; display: grid; place-items: center; border: 2px solid var(--sky); border-radius: 50%; font: 600 1.625rem/1 var(--display); color: var(--sky); }
+.plate { margin: 0; background: #000; color: var(--white); padding: 28px; display: grid; justify-items: center; gap: 12px; text-align: center; }
+.headshot { position: relative; width: clamp(72px, 12vw, 104px); aspect-ratio: 1; overflow: hidden; border: 2px solid var(--sky); border-radius: 50%; }
+.headshot img { display: block; width: 100%; height: auto; }
+/* The subject is off-center in the original photo. */
+.headshot--close img { position: absolute; top: -27%; right: 0; width: 175%; max-width: none; }
 .plate h3 { font-size: 1.625rem; }
 .plate p { color: var(--on-navy-muted); font-size: 1.0625rem; }
 .person .bio { padding: 28px; display: grid; gap: 14px; align-content: start; }
@@ -157,7 +160,8 @@ nav.main a.cta:hover { background: var(--navy-2); }
 .cform .btn { width: 100%; text-align: center; cursor: pointer; background: var(--blue); color: #000; border-color: var(--blue); }
 .cform .btn:hover { background: var(--sky); border-color: var(--sky); color: #000; }
 .cform .btn:focus-visible { outline-color: var(--blue); }
-.cf-status { color: var(--muted); font-size: 0.9375rem; overflow-wrap: anywhere; padding: 12px 14px; background: var(--mist); border-left: 3px solid var(--blue); }
+.cform .btn:disabled { cursor: default; opacity: 0.65; }
+.cf-note { color: var(--muted); font-size: 0.9375rem; }
 
 /* Case studies page */
 nav.main a[aria-current="page"] { border-bottom-color: var(--blue); }
@@ -177,7 +181,7 @@ nav.main a[aria-current="page"] { border-bottom-color: var(--blue); }
 .case-body h3, .case-scope h3 { color: var(--heading); font-size: 1.25rem; }
 .case-body p { color: var(--muted); }
 .case-scope { grid-column: 1 / -1; display: grid; gap: 20px; padding-top: 32px; border-top: 3px solid var(--blue); }
-.case-scope ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 32px; }
+.case-scope ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px 32px; }
 .case-scope li { display: grid; gap: 6px; align-content: start; }
 .case-scope strong { font: 600 1.0625rem/1.3 var(--display); color: var(--heading); }
 .case-scope span { color: var(--muted); font-size: 1rem; line-height: 1.5; }
@@ -220,6 +224,5 @@ footer .wrap { border-top: 1px solid var(--on-navy-line); display: flex; flex-wr
   .creds > div:first-child { border-top: 0; }
   .plate { padding: 22px; }
   .person .bio { padding: 22px; }
-  .utility .tag { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
